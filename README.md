@@ -2,6 +2,7 @@
 
 **Vektor AI** is a 100% free, full-stack Next.js application built for students. It combines a 60-question psychometric assessment with structured LLM reasoning to generate a personalized 5-year career dossier, interactive radar visualization, 30/90-day skill checklist, email report lookup (`/history`), and downloadable A4 PDF report.
 
+Live Project Link : https://vektor-psychometric-test.vercel.app/
 ---
 
 ## Key Features
