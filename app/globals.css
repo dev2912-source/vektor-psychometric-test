@@ -51,11 +51,13 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -66,7 +68,7 @@
 
 @layer components {
   .page-shell {
-    @apply min-h-screen bg-background;
+    @apply min-h-screen bg-background overflow-x-clip;
   }
 }
 

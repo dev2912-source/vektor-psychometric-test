@@ -142,7 +142,7 @@ export default function HomePage() {
   return (
     <div className="bg-[#FAF8F4] text-[#1C1917]">
       {/* EDITORIAL SPLIT HERO + LIVE DOSSIER CARD */}
-      <section className="relative overflow-hidden border-b border-stone-200/80 pt-28 pb-16 sm:pt-32 sm:pb-24">
+      <section className="relative overflow-hidden border-b border-stone-200/80 pt-24 pb-12 sm:pt-32 sm:pb-24">
         {/* Subtle architectural grid-paper backdrop */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.45]"
@@ -158,34 +158,34 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-0 animate-pulse-aura bg-[radial-gradient(circle_at_top_right,rgba(6,95,70,0.12),transparent_48%),radial-gradient(circle_at_bottom_left,rgba(180,83,9,0.09),transparent_42%)]" />
 
         <div className="container relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
+          <div className="grid items-center gap-8 sm:gap-10 lg:gap-12 lg:grid-cols-[1.02fr_0.98fr]">
             {/* Left Editorial Column */}
-            <div className="space-y-7 animate-spring-in">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-900/15 bg-white/80 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#065F46] shadow-sm backdrop-blur-sm">
-                <span className="relative flex h-2 w-2">
+            <div className="min-w-0 space-y-6 sm:space-y-7 animate-spring-in">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-900/15 bg-white/80 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-[#065F46] shadow-sm backdrop-blur-sm">
+                <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#059669] opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[#059669]" />
                 </span>
                 Vektor Engine · 60 Psychometric Signals
               </div>
 
-              <h1 className="font-serif text-4xl font-medium leading-[1.06] tracking-tight text-[#1C1917] sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="font-serif text-[2rem] leading-[1.08] font-medium tracking-tight text-[#1C1917] sm:text-5xl lg:text-[3.6rem]">
                 Architect your next five years with{' '}
-                <span className="italic text-[#065F46] underline decoration-amber-600/35 decoration-2 underline-offset-8">
+                <span className="italic text-[#065F46] underline decoration-amber-600/35 decoration-2 underline-offset-4 sm:underline-offset-8">
                   clinical clarity.
                 </span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
+              <p className="max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-stone-600">
                 Vektor AI maps your personality, aptitude, motivators, and behavioural blind spots into an evidence-cited career dossier tailored to the Indian &amp; global job market.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5">
                 <Button
                   asChild
-                  className="group h-12 rounded-full bg-[#065F46] px-7 text-sm font-semibold text-[#FAF8F4] shadow-md shadow-emerald-950/10 hover:bg-[#064E3B] transition-all duration-200 hover:-translate-y-0.5"
+                  className="group h-12 w-full sm:w-auto rounded-full bg-[#065F46] px-6 sm:px-7 text-sm font-semibold text-[#FAF8F4] shadow-md shadow-emerald-950/10 hover:bg-[#064E3B] transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <Link href="/assessment" className="inline-flex items-center gap-2">
+                  <Link href="/assessment" className="inline-flex items-center justify-center gap-2">
                     Start 60-Point Assessment
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
@@ -194,9 +194,9 @@ export default function HomePage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-stone-300 bg-white/90 px-6 text-sm font-semibold text-[#1C1917] hover:border-[#065F46] hover:bg-white hover:text-[#065F46] transition-all"
+                  className="h-12 w-full sm:w-auto rounded-full border-stone-300 bg-white/90 px-6 text-sm font-semibold text-[#1C1917] hover:border-[#065F46] hover:bg-white hover:text-[#065F46] transition-all"
                 >
-                  <Link href="/history" className="inline-flex items-center gap-2">
+                  <Link href="/history" className="inline-flex items-center justify-center gap-2">
                     Lookup Saved Report
                     <ArrowUpRight className="h-4 w-4 text-stone-500" />
                   </Link>
@@ -219,9 +219,9 @@ export default function HomePage() {
             </div>
 
             {/* Right Live Dossier Card */}
-            <div className="relative animate-spring-in" style={{ animationDelay: '120ms' }}>
-              <div className="pointer-events-none absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-[#065F46]/15 via-transparent to-[#B45309]/15 blur-xl animate-pulse-aura" />
-              <div className="relative animate-float-slow rounded-[2rem] border border-stone-200/90 bg-white p-6 shadow-[0_24px_70px_-15px_rgba(28,25,23,0.14)] sm:p-7">
+            <div className="relative min-w-0 animate-spring-in" style={{ animationDelay: '120ms' }}>
+              <div className="pointer-events-none absolute -inset-1.5 sm:-inset-3 rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-tr from-[#065F46]/15 via-transparent to-[#B45309]/15 blur-xl animate-pulse-aura" />
+              <div className="relative lg:animate-float-slow rounded-3xl sm:rounded-[2rem] border border-stone-200/90 bg-white p-4 sm:p-7 shadow-[0_24px_70px_-15px_rgba(28,25,23,0.14)]">
                 {/* Dossier Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
                   <div>
@@ -284,13 +284,13 @@ export default function HomePage() {
                 </div>
 
                 {/* Radar Chart */}
-                <div className="mt-2 h-56 w-full">
+                <div className="mt-2 h-52 sm:h-60 w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <RadarChart cx="50%" cy="50%" outerRadius="74%" data={activeSample.radar}>
+                    <RadarChart cx="50%" cy="50%" outerRadius="65%" data={activeSample.radar}>
                       <PolarGrid stroke="#E7E5E4" />
                       <PolarAngleAxis
                         dataKey="subject"
-                        tick={{ fill: '#57534E', fontSize: 11, fontWeight: 600 }}
+                        tick={{ fill: '#57534E', fontSize: 10, fontWeight: 600 }}
                       />
                       <Tooltip
                         contentStyle={{
@@ -363,7 +363,7 @@ export default function HomePage() {
       </div>
 
       {/* METHODOLOGY */}
-      <section id="methodology" className="scroll-mt-24 py-20 sm:py-24">
+      <section id="methodology" className="scroll-mt-24 py-14 sm:py-24">
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">
@@ -395,7 +395,7 @@ export default function HomePage() {
       </section>
 
       {/* DELIVERABLES BENTO GRID */}
-      <section id="deliverables" className="scroll-mt-24 border-y border-stone-200/80 bg-[#F3EFE6]/55 py-20 sm:py-24">
+      <section id="deliverables" className="scroll-mt-24 border-y border-stone-200/80 bg-[#F3EFE6]/55 py-14 sm:py-24">
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl space-y-3">
@@ -412,7 +412,7 @@ export default function HomePage() {
 
             <Link
               href="/assessment"
-              className="group inline-flex items-center gap-3 self-start rounded-2xl border border-stone-300/90 bg-white px-4 py-3 text-sm font-semibold text-[#1C1917] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#065F46] hover:text-[#065F46]"
+              className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 self-start rounded-2xl border border-stone-300/90 bg-white px-4 py-3 text-sm font-semibold text-[#1C1917] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#065F46] hover:text-[#065F46]"
             >
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-[#065F46]">
                 <FileText className="h-4 w-4" />
@@ -484,7 +484,7 @@ export default function HomePage() {
       </section>
 
       {/* SPLIT EDITORIAL FAQ */}
-      <section id="faq" className="scroll-mt-24 py-20 sm:py-24">
+      <section id="faq" className="scroll-mt-24 py-14 sm:py-24">
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
             {/* Left Sticky Intro */}
@@ -531,11 +531,11 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                      className="flex w-full items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 text-left"
                     >
-                      <div className="flex items-center gap-3.5">
+                      <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                         <span
-                          className={`font-mono text-xs font-bold ${
+                          className={`font-mono text-xs font-bold shrink-0 ${
                             isOpen ? 'text-[#065F46]' : 'text-[#B45309]'
                           }`}
                         >
@@ -560,7 +560,7 @@ export default function HomePage() {
                           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="border-t border-stone-100 px-6 pb-5 pt-3.5 pl-[3.25rem] text-sm leading-relaxed text-stone-600">
+                          <div className="border-t border-stone-100 px-4 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-3.5 sm:pl-[3.25rem] text-sm leading-relaxed text-stone-600">
                             {faq.a}
                           </div>
                         </motion.div>
@@ -575,14 +575,14 @@ export default function HomePage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="pb-20">
+      <section className="pb-14 sm:pb-20">
         <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#1C1917] px-8 py-12 text-center text-[#FAF8F4] sm:px-14 sm:py-16">
+          <div className="rounded-3xl bg-[#1C1917] px-5 py-10 text-center text-[#FAF8F4] sm:px-14 sm:py-16">
             <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-amber-300">
               <ShieldCheck className="h-3.5 w-3.5" />
               Ready in ~15 minutes
             </div>
-            <h2 className="mt-5 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+            <h2 className="mt-5 font-serif text-2xl font-medium tracking-tight sm:text-3xl lg:text-4xl">
               Map your trajectory before your next semester or job search.
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-stone-300 sm:text-base">

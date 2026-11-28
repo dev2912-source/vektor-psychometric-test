@@ -319,30 +319,30 @@ const AssessmentFlowPsychometric = () => {
   // RENDER
   // ─────────────────────────────────────────────
   return (
-    <main className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FAF8F4] pt-20 pb-4 flex items-center">
+    <main className="min-h-[100dvh] bg-[#FAF8F4] pt-24 pb-8 sm:pb-10 flex items-start lg:items-center">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_300px] items-center">
 
           {/* ── MAIN CARD ── */}
-          <Card className="overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-[0_20px_60px_-15px_rgba(28,25,23,0.08)]">
+          <Card className="min-w-0 overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-[0_20px_60px_-15px_rgba(28,25,23,0.08)]">
 
             {/* Progress Header */}
-            <div className="bg-[#1C1917] px-5 py-3 text-[#FAF8F4]">
+            <div className="bg-[#1C1917] px-4 py-3 sm:px-5 text-[#FAF8F4]">
               {!isFormCompleted ? (
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium uppercase tracking-widest text-stone-300">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] sm:text-xs font-medium uppercase tracking-widest text-stone-300">
                     Step 01 · Candidate Profile
                   </span>
-                  <span className="text-xs font-semibold text-amber-400">
+                  <span className="text-[11px] sm:text-xs font-semibold text-amber-400 shrink-0 whitespace-nowrap">
                     Profile → 60 Questions
                   </span>
                 </div>
               ) : (
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-medium uppercase tracking-wider text-stone-300">
+                  <span className="min-w-0 truncate text-[11px] sm:text-xs font-medium uppercase tracking-wider text-stone-300">
                     Section {currentSectionIdx + 1} · {currentSection?.title}
                   </span>
-                  <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">
                     {absoluteStep} / {totalSteps}
                   </span>
                 </div>
@@ -465,8 +465,8 @@ const AssessmentFlowPsychometric = () => {
                         {submitError}
                       </div>
                     )}
-                    <div className="flex items-center justify-between pt-4 border-t border-stone-100">
-                      <div className="flex items-center gap-2">
+                    <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between pt-4 border-t border-stone-100">
+                      <div className="flex items-center justify-between sm:justify-start gap-2">
                         <Button
                           variant="ghost"
                           onClick={handlePrevious}
@@ -478,7 +478,7 @@ const AssessmentFlowPsychometric = () => {
                         <button
                           type="button"
                           onClick={handleResetDraft}
-                          className="text-xs font-medium text-stone-400 hover:text-stone-600"
+                          className="px-2 py-1 text-xs font-medium text-stone-400 hover:text-stone-600"
                         >
                           Reset
                         </button>
@@ -486,7 +486,7 @@ const AssessmentFlowPsychometric = () => {
                       <Button
                         onClick={() => handleNext(null)}
                         disabled={!canProceedOpenEnded || isTransitioning}
-                        className="h-12 rounded-full bg-[#065F46] px-6 sm:px-8 text-sm font-semibold text-white shadow-sm hover:bg-[#064E3B] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="h-12 w-full sm:w-auto rounded-full bg-[#065F46] px-6 sm:px-8 text-sm font-semibold text-white shadow-sm hover:bg-[#064E3B] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isLastStep ? 'Generate My Dossier' : 'Next Reflection'}{' '}
                         <ArrowRight className="ml-2 h-4 w-4" />
@@ -515,7 +515,7 @@ const AssessmentFlowPsychometric = () => {
                             key={opt.value}
                             onClick={() => handleNext(opt.value)}
                             disabled={isTransitioning}
-                            className={`group w-full flex items-center gap-3 rounded-xl border px-3.5 py-2 text-left text-[13px] font-medium transition-all duration-150 ${
+                            className={`group w-full min-h-[44px] flex items-center gap-3 rounded-xl border px-3.5 py-2.5 sm:py-2 text-left text-[13px] font-medium transition-all duration-150 ${
                               isSelected
                                 ? 'border-[#065F46] bg-emerald-50/80 text-[#065F46] shadow-[0_0_0_1px_#065F46]'
                                 : 'border-stone-200 text-stone-700 bg-[#FAF8F4]/60 hover:-translate-y-0.5 hover:border-[#065F46]/50 hover:bg-white hover:shadow-sm active:scale-[0.99]'
@@ -575,7 +575,7 @@ const AssessmentFlowPsychometric = () => {
                   </button>
 
                   {showMap && (
-                    <div className="mt-3 max-h-24 overflow-y-auto flex flex-wrap gap-1.5 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="mt-3 max-h-40 sm:max-h-44 overflow-y-auto p-1 flex flex-wrap gap-1.5 animate-in fade-in slide-in-from-top-2 duration-200">
                       {assessmentQuestions.map((_, i) => {
                         const stepNum = i + 1
                         const isCompleted = completedSteps.includes(stepNum)

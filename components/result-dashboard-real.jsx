@@ -312,13 +312,13 @@ const ResultDashboardReal = ({ assessmentId, onReady, isPdfMode }) => {
         <section className={`avoid-break bg-[#1C1917] text-[#FAF8F4] ${
           isPdfMode
             ? 'rounded-2xl p-6'
-            : 'rounded-3xl p-7 sm:p-10 relative overflow-hidden mb-8'
+            : 'rounded-2xl sm:rounded-3xl p-5 sm:p-10 relative overflow-hidden mb-6 sm:mb-8'
         }`}>
           <div className="relative z-10">
-            <div className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-amber-300 ${isPdfMode ? 'mb-2' : 'mb-4'}`}>
+            <div className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-amber-300 ${isPdfMode ? 'mb-2' : 'mb-3 sm:mb-4'}`}>
               <Sparkles className="h-3 w-3" /> Vektor AI Dossier
             </div>
-            <h1 className={`font-serif font-medium tracking-tight text-white ${isPdfMode ? 'text-2xl' : 'text-3xl sm:text-5xl'}`}>
+            <h1 className={`font-serif font-medium tracking-tight text-white ${isPdfMode ? 'text-2xl' : 'text-2xl sm:text-4xl lg:text-5xl'}`}>
               {studentName}, you are{' '}
               <span className="italic text-amber-300">{analysis.user_archetype}</span>
             </h1>
@@ -333,7 +333,7 @@ const ResultDashboardReal = ({ assessmentId, onReady, isPdfMode }) => {
 
         {/* ── DOSSIER NAVIGATION TABS (Web Mode Only) ── */}
         {!isPdfMode && (
-          <div className="flex flex-wrap gap-2 rounded-2xl border border-stone-200/90 bg-white p-2 shadow-sm">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 rounded-2xl border border-stone-200/90 bg-white p-1.5 sm:p-2 shadow-sm">
             {DOSSIER_TABS.map((tab) => {
               const isActive = activeTab === tab.id
               return (
@@ -341,7 +341,7 @@ const ResultDashboardReal = ({ assessmentId, onReady, isPdfMode }) => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative flex-1 min-w-[140px] rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors duration-150 ${
+                  className={`relative sm:flex-1 sm:min-w-[140px] rounded-xl px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors duration-150 text-center ${
                     isActive
                       ? 'text-[#FAF8F4]'
                       : 'text-stone-600 hover:bg-[#FAF8F4] hover:text-[#1C1917]'
@@ -382,15 +382,15 @@ const ResultDashboardReal = ({ assessmentId, onReady, isPdfMode }) => {
 
         {/* ── RADAR + DNA ── */}
         <div className={isPdfMode ? 'grid grid-cols-2 gap-4' : 'grid gap-6 lg:grid-cols-2'}>
-          <section className={`avoid-break ${sp.section}`}>
+          <section className={`min-w-0 avoid-break ${sp.section}`}>
             <SectionHeading icon={Activity} title="Psychometric Dimensions" isPdfMode={isPdfMode} />
             <Card className="border border-stone-200/90 bg-white shadow-none rounded-2xl">
-              <CardContent className={isPdfMode ? 'p-4' : 'p-5'}>
-                <div className={isPdfMode ? 'h-[200px] w-full' : 'h-[250px] w-full'}>
+              <CardContent className={isPdfMode ? 'p-4' : 'p-4 sm:p-5'}>
+                <div className={isPdfMode ? 'h-[200px] w-full' : 'h-[230px] sm:h-[260px] w-full'}>
                   <ResponsiveContainer width="100%" height="100%">
-                    <RadarChart cx="50%" cy="50%" outerRadius="72%" data={chartData}>
+                    <RadarChart cx="50%" cy="50%" outerRadius={isPdfMode ? '72%' : '65%'} data={chartData}>
                       <PolarGrid stroke="#E7E5E4" />
-                      <PolarAngleAxis dataKey="subject" tick={{ fill: '#57534E', fontSize: 11, fontWeight: 600 }} />
+                      <PolarAngleAxis dataKey="subject" tick={{ fill: '#57534E', fontSize: isPdfMode ? 11 : 10, fontWeight: 600 }} />
                       <Tooltip contentStyle={{ borderRadius: '12px', borderColor: '#E7E5E4', backgroundColor: '#FAF8F4' }} />
                       <Radar name="Score" dataKey="score" stroke="#065F46" strokeWidth={2} fill="#065F46" fillOpacity={0.22} isAnimationActive={!isPdfMode} />
                     </RadarChart>
@@ -408,10 +408,10 @@ const ResultDashboardReal = ({ assessmentId, onReady, isPdfMode }) => {
             </Card>
           </section>
 
-          <section className={`avoid-break ${sp.section}`}>
+          <section className={`min-w-0 avoid-break ${sp.section}`}>
             <SectionHeading icon={Compass} title="Psychometric DNA" isPdfMode={isPdfMode} />
             <Card className="border border-stone-200/90 bg-white shadow-none rounded-3xl">
-              <CardContent className={`${isPdfMode ? 'p-3 space-y-3' : 'p-6 space-y-5'}`}>
+              <CardContent className={`${isPdfMode ? 'p-3 space-y-3' : 'p-4 sm:p-6 space-y-5'}`}>
                 {profile.dominant_personality_traits?.length > 0 && (
                   <div>
                     <label className="text-[10px] font-bold uppercase text-stone-400 tracking-widest">
@@ -467,10 +467,10 @@ const ResultDashboardReal = ({ assessmentId, onReady, isPdfMode }) => {
             subtitle="Matched to your highest-scoring interest and aptitude signals."
             isPdfMode={isPdfMode}
           />
-          <div className={isPdfMode ? 'space-y-4' : 'grid gap-5 md:grid-cols-3'}>
+          <div className={isPdfMode ? 'space-y-4' : 'grid gap-5 md:grid-cols-2 lg:grid-cols-3'}>
             {(analysis.top_career_matches || []).map((match, i) => (
               <Card key={i} className="avoid-break border border-stone-200/90 border-l-4 border-l-[#065F46] bg-white rounded-2xl shadow-none hover:shadow-md transition-shadow">
-                <CardContent className={isPdfMode ? 'p-5' : 'p-6'}>
+                <CardContent className={isPdfMode ? 'p-5' : 'p-5 sm:p-6'}>
                   <p className="text-[10px] font-bold uppercase tracking-widest text-[#B45309] mb-1">
                     Match 0{i + 1}
                   </p>
@@ -629,7 +629,7 @@ const ResultDashboardReal = ({ assessmentId, onReady, isPdfMode }) => {
                       key={step.key}
                       type="button"
                       onClick={() => setActiveYearIdx(idx)}
-                      className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                      className={`rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold transition-all ${
                         active
                           ? 'bg-[#1C1917] text-[#FAF8F4] shadow-sm'
                           : 'border border-stone-200 bg-white text-stone-600 hover:border-[#065F46] hover:text-[#065F46]'
@@ -644,21 +644,21 @@ const ResultDashboardReal = ({ assessmentId, onReady, isPdfMode }) => {
               {activeRoadmapStep && (
                 <Card key={activeYearIdx} className="border border-stone-200/90 bg-white rounded-3xl overflow-hidden shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-200">
                   <div className={`h-1.5 w-full ${activeRoadmapStep.color}`} />
-                  <CardContent className="p-6 sm:p-8">
+                  <CardContent className="p-4 sm:p-8">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl text-white ${activeRoadmapStep.color}`}>
+                      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white ${activeRoadmapStep.color}`}>
                         <activeRoadmapStep.icon className="h-5 w-5" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
                           {activeRoadmapStep.label} Spotlight
                         </p>
-                        <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
+                        <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#1C1917]">
                           {activeRoadmapStep.title}
                         </h3>
                       </div>
                     </div>
-                    <p className="text-base leading-relaxed text-stone-700">
+                    <p className="text-sm sm:text-base leading-relaxed text-stone-700">
                       {activeRoadmapStep.data}
                     </p>
                   </CardContent>

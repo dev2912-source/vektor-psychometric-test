@@ -24,6 +24,10 @@ export default function Header() {
   const pathname = usePathname()
 
   useEffect(() => {
+    setIsOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
     const syncHash = () => {
       setActiveHash(window.location.hash || '')
     }
@@ -81,7 +85,7 @@ export default function Header() {
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none"
     >
-      <div className="pointer-events-auto mx-auto flex h-16 max-w-5xl items-center justify-between rounded-full border border-stone-200/90 bg-[#FAF8F4]/85 px-4 sm:px-5 shadow-[0_8px_30px_rgba(28,25,23,0.06)] backdrop-blur-xl transition-all">
+      <div className="pointer-events-auto mx-auto flex h-14 sm:h-16 max-w-5xl items-center justify-between gap-2 rounded-full border border-stone-200/90 bg-[#FAF8F4]/85 px-3 sm:px-5 shadow-[0_8px_30px_rgba(28,25,23,0.06)] backdrop-blur-xl transition-all">
         {/* Left: Brand */}
         <VektorLogo />
 
@@ -115,14 +119,15 @@ export default function Header() {
         </nav>
 
         {/* Right: CTA & Mobile Toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Button
             asChild
-            className="group h-10 rounded-full bg-[#065F46] px-4 sm:px-5 text-xs sm:text-sm font-semibold text-[#FAF8F4] shadow-sm hover:bg-[#064E3B] transition-all duration-200 hover:-translate-y-0.5"
+            className="group h-9 sm:h-10 rounded-full bg-[#065F46] px-3.5 sm:px-5 text-xs sm:text-sm font-semibold text-[#FAF8F4] shadow-sm hover:bg-[#064E3B] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
           >
             <Link href="/assessment" className="inline-flex items-center gap-1.5">
-              Start Assessment
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="sm:hidden">Start</span>
+              <span className="hidden sm:inline">Start Assessment</span>
+              <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </Button>
 
@@ -130,6 +135,7 @@ export default function Header() {
             className="rounded-full p-2 text-[#1C1917] hover:bg-stone-200/60 lg:hidden transition-colors"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -144,7 +150,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto mx-auto mt-2 max-w-5xl rounded-3xl border border-stone-200/90 bg-[#FAF8F4]/95 p-4 shadow-xl backdrop-blur-xl lg:hidden"
+            className="pointer-events-auto mx-auto mt-2 max-w-5xl max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-3xl border border-stone-200/90 bg-[#FAF8F4]/95 p-4 shadow-xl backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col space-y-1 text-sm font-medium text-stone-700">
               {NAV_LINKS.map((link) => {

@@ -112,7 +112,7 @@ export default function HistoryLookupPage() {
             <Button
               type="submit"
               disabled={loading || !email.trim()}
-              className="h-11 rounded-full bg-[#065F46] px-7 text-sm font-semibold text-white hover:bg-[#064E3B] transition-all"
+              className="h-11 w-full sm:w-auto rounded-full bg-[#065F46] px-7 text-sm font-semibold text-white hover:bg-[#064E3B] transition-all"
             >
               {loading ? (
                 <>
@@ -127,7 +127,7 @@ export default function HistoryLookupPage() {
 
         {/* Quick Recent Email Chip */}
         {recentEmail && (
-          <div className="mt-3 flex items-center justify-center gap-2 text-xs text-stone-500">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-stone-500">
             <span>Recent:</span>
             <button
               type="button"
@@ -135,7 +135,7 @@ export default function HistoryLookupPage() {
                 setEmail(recentEmail)
                 runLookup(recentEmail)
               }}
-              className="rounded-full border border-stone-200 bg-white px-3 py-1 font-medium text-[#065F46] hover:border-[#065F46] transition-colors"
+              className="max-w-full truncate rounded-full border border-stone-200 bg-white px-3 py-1 font-medium text-[#065F46] hover:border-[#065F46] transition-colors"
             >
               {recentEmail}
             </button>
@@ -187,8 +187,8 @@ export default function HistoryLookupPage() {
                       key={item.id}
                       className="rounded-3xl border border-stone-200/90 bg-white shadow-sm hover:border-[#065F46]/40 hover:shadow-md transition-all"
                     >
-                      <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="space-y-2">
+                      <CardContent className="flex flex-col gap-4 p-4 sm:p-6 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0 space-y-2">
                           <span
                             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
                               item.has_analysis
@@ -220,7 +220,7 @@ export default function HistoryLookupPage() {
 
                         <Button
                           asChild
-                          className="h-11 rounded-full bg-[#1C1917] px-6 text-xs font-semibold text-[#FAF8F4] hover:bg-[#065F46] transition-colors shrink-0"
+                          className="h-11 w-full sm:w-auto rounded-full bg-[#1C1917] px-6 text-xs font-semibold text-[#FAF8F4] hover:bg-[#065F46] transition-colors shrink-0"
                         >
                           <Link href={`/result?id=${item.id}`} className="inline-flex items-center gap-2">
                             Open Dossier
